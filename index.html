@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="પીરવડ ગ્રામ પંચાયત તરફથી નવા વર્ષ ૨૦૨૭ની હાર્દિક શુભેચ્છાઓ.">
+  <title>પીરવડ ગ્રામ પંચાયત | Welcome 2027</title>
+  <style>
+    :root {
+      --navy: #102b46;
+      --blue: #174c72;
+      --gold: #f5c65b;
+      --cream: #fffaf0;
+      --ink: #17324b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Noto Sans Gujarati", "Shruti", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(245,198,91,.22), transparent 28rem),
+        linear-gradient(145deg, #eaf5fb, #fffaf0 55%, #e8f1f7);
+    }
+    .topbar {
+      padding: 17px 20px;
+      color: white;
+      text-align: center;
+      background: linear-gradient(110deg, #102b46, #1b587d);
+      box-shadow: 0 5px 18px rgba(16,43,70,.18);
+    }
+    .topbar strong { font-size: clamp(1.15rem, 4vw, 1.55rem); letter-spacing: .2px; }
+    .topbar small { display: block; margin-top: 4px; color: #dcebf5; font-size: .9rem; }
+    main { width: min(960px, calc(100% - 28px)); margin: 32px auto; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: clamp(32px, 7vw, 70px) 22px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 28px;
+      color: white;
+      background: linear-gradient(135deg, rgba(16,43,70,.97), rgba(23,76,114,.95));
+      box-shadow: 0 18px 45px rgba(16,43,70,.2);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; width: 230px; height: 230px;
+      border: 1px solid rgba(245,198,91,.28); border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { top: -145px; left: -75px; }
+    .hero::after { right: -90px; bottom: -155px; }
+    .eyebrow { color: #ffdc87; font-weight: 700; font-size: .98rem; }
+    h1 { margin: 13px 0 8px; color: #fff; font-size: clamp(2rem, 8vw, 4.4rem); line-height: 1.25; }
+    .year {
+      display: inline-block; margin: 7px 0 15px; color: var(--gold);
+      font-size: clamp(3rem, 13vw, 6.4rem); font-weight: 900; line-height: 1;
+      text-shadow: 0 5px 22px rgba(245,198,91,.22);
+    }
+    .wish { max-width: 680px; margin: 0 auto; color: #eaf4fb; font-size: clamp(1rem, 3.5vw, 1.25rem); line-height: 1.9; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 25px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 47px; padding: 11px 20px; border: 0; border-radius: 999px;
+      font: inherit; font-weight: 750; text-decoration: none; cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+    .btn-gold { background: var(--gold); color: #26374a; }
+    .btn-light { background: rgba(255,255,255,.13); color: white; border: 1px solid rgba(255,255,255,.45); }
+    .section-title { margin: 32px 0 15px; text-align: center; color: var(--navy); font-size: clamp(1.35rem, 4vw, 1.8rem); }
+    .features {
+      display: grid; grid-template-columns: repeat( auto-fit, minmax(210px, 1fr) );
+      gap: 13px;
+    }
+    .feature {
+      padding: 17px; border: 1px solid #e1eaf0; border-radius: 16px;
+      background: rgba(255,255,255,.86); box-shadow: 0 7px 20px rgba(16,43,70,.055);
+      line-height: 1.65;
+    }
+    .feature span { margin-right: 7px; }
+    .contact {
+      margin-top: 27px; padding: 23px; border-radius: 20px;
+      background: white; border: 1px solid #e2eaf0; box-shadow: 0 8px 25px rgba(16,43,70,.07);
+    }
+    .contact h2 { margin: 0 0 12px; color: var(--navy); }
+    .contact p { margin: 9px 0; line-height: 1.7; }
+    .contact a { color: #12633f; font-weight: 700; text-decoration: none; }
+    footer { padding: 22px 14px 30px; text-align: center; color: #587084; font-size: .9rem; }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <strong>🌟 પીરવડ ગ્રામ પંચાયત</strong>
+    <small>ગામ પીરવડ · તાલુકો વિસાવદર · જિલ્લો જૂનાગઢ</small>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="welcome-title">
+      <div class="eyebrow">🎉 નવા વર્ષના હાર્દિક અભિનંદન 🎉</div>
+      <h1 id="welcome-title">સ્વાગત છે</h1>
+      <div class="year">૨૦૨૭</div>
+      <p class="wish">
+        પીરવડ ગ્રામ પંચાયત તરફથી આપ સૌ ગ્રામજનોને
+        સુખ, શાંતિ, સમૃદ્ધિ અને સ્વાસ્થ્યથી ભરપૂર
+        નવા વર્ષની હાર્દિક શુભેચ્છાઓ!
+      </p>
+      <div class="actions">
+        <button class="btn btn-gold" id="celebrateBtn" type="button">🎊 ફરી ઉજવણી કરો</button>
+        <a class="btn btn-light" href="#contact">સંપર્ક માહિતી</a>
+      </div>
+    </section>
+
+    <h2 class="section-title">✨ અમારી વેબસાઇટની વિશેષતાઓ</h2>
+    <section class="features" aria-label="વેબસાઇટની વિશેષતાઓ">
+      <div class="feature"><span>🎊</span> રંગબેરંગી કન્ફેટી શાવર એનિમેશન</div>
+      <div class="feature"><span>🎆</span> નવા વર્ષ ૨૦૨૭નું સ્વાગત બેનર</div>
+      <div class="feature"><span>💐</span> ગુજરાતી ભાષામાં શુભેચ્છા સંદેશ</div>
+      <div class="feature"><span>📱</span> મોબાઇલ અને કમ્પ્યુટર માટે અનુકૂળ ડિઝાઇન</div>
+      <div class="feature"><span>🔁</span> બટન દબાવી ફરીથી ઉજવણી કરવાની સુવિધા</div>
+      <div class="feature"><span>💬</span> WhatsApp દ્વારા સંપર્ક કરવાની સુવિધા</div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>📞 સંપર્ક માહિતી</h2>
+      <p><strong>સંપર્ક વ્યક્તિ:</strong> પડશાળા રવી</p>
+      <p><strong>મોબાઇલ:</strong> <a href="tel:+918758478931">+91 87584 78931</a></p>
+      <p><strong>સરનામું:</strong> ગામ પીરવડ, તાલુકો વિસાવદર, જિલ્લો જૂનાગઢ, ગુજરાત – ૩૬૨૦૨૦</p>
+      <div class="actions" style="justify-content:flex-start">
+        <a class="btn btn-gold" href="https://wa.me/918758478931" target="_blank" rel="noopener noreferrer">💬 WhatsApp પર સંપર્ક કરો</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© ૨૦૨૭ પીરવડ ગ્રામ પંચાયત · સર્વાધિકાર સુરક્ષિત</footer>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      const button = document.getElementById('celebrateBtn');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let pieces = [];
+      let animationId = null;
+      let stopAt = 0;
+      const colors = ['#f5c65b', '#ff6b6b', '#58c4dd', '#8bd17c', '#c59af5', '#ffffff'];
+
+      function resize() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * ratio);
+        canvas.height = Math.floor(window.innerHeight * ratio);
+        canvas.style.width = window.innerWidth + 'px';
+        canvas.style.height = window.innerHeight + 'px';
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+
+      function celebrate() {
+        if (reducedMotion) return;
+        resize();
+        pieces = Array.from({ length: 150 }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: -Math.random() * window.innerHeight * 0.8,
+          w: 5 + Math.random() * 7,
+          h: 8 + Math.random() * 10,
+          speed: 2 + Math.random() * 4,
+          drift: -1.4 + Math.random() * 2.8,
+          rotation: Math.random() * Math.PI,
+          spin: -0.12 + Math.random() * 0.24,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+        stopAt = performance.now() + 5200;
+        if (animationId) cancelAnimationFrame(animationId);
+        draw();
+      }
+
+      function draw(now = 0) {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        pieces.forEach(p => {
+          p.x += p.drift;
+          p.y += p.speed;
+          p.rotation += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+          if (p.y > window.innerHeight + 20) p.y = -20;
+          if (p.x < -20) p.x = window.innerWidth + 20;
+          if (p.x > window.innerWidth + 20) p.x = -20;
+        });
+        if (now < stopAt) animationId = requestAnimationFrame(draw);
+        else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          animationId = null;
+        }
+      }
+
+      button.addEventListener('click', celebrate);
+      window.addEventListener('resize', resize);
+      resize();
+      window.addEventListener('load', () => {
+        if (!reducedMotion) setTimeout(celebrate, 350);
+      });
+    })();
+  </script>
+</body>
+</html>
